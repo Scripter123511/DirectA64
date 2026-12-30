@@ -1,0 +1,5 @@
+fn geef_antwoord:
+    bonus = 40
+    bonus += 2
+    ret bonus
+ret

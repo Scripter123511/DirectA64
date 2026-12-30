@@ -1,0 +1,5 @@
+import vidcall
+repeat 60
+render
+done
+stop 0

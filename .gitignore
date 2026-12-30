@@ -1,0 +1,9 @@
+*.o
+*.d64bin
+.d64_tmp
+out.ppm
+doom64
+doom64_net
+test*.d64
+persoon.d64
+bench*.d64

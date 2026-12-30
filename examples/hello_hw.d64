@@ -1,0 +1,11 @@
+mem
+say DirectA64 v0.4 gebundeld
+say Tweede regel in 1 syscall
+repeat 3
+say Uit register-lus
+pause
+pause
+done
+sync
+sync
+stop 0

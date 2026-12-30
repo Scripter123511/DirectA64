@@ -1,0 +1,5 @@
+import vidcall
+scene 64 64 1
+camera 40
+render
+stop 0

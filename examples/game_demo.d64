@@ -1,0 +1,9 @@
+import vidcall
+vkinit
+v3d cube
+vflip
+v3d pyramid
+vflip
+v3d sphere
+vflip
+stop 0

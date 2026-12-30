@@ -1,0 +1,41 @@
+DIRECTA64 (.d64) SYNTAX v1.0 - ARM64 / TERMUX ONLY
+==================================================
+No Python, C, or C++ in the compiler or output binary.
+Dynamic mmap tables (64 KB/page for variables, 4 KB per function via
+SYS_MMAP 222, no fixed cap on variables, functions, or includes).
+Lines starting with // are comments.
+
+USAGE & MODULES
+  DirectA64 file.d64                Compile, run, and unlink temp binary
+  DirectA64 -c file.d64             Compile only to ./out.d64bin
+  DirectA64 -c -r file.d64          Compile to ./out.d64bin and run
+  include "path.d64"                Inline another .d64 file during compile
+
+VARIABLES, STRINGS, BOOLEANS & PACKS
+  name = "bob"                      String variable
+  age = 21                          Integer variable (0..65535; += -= *= /=)
+  active = True                     Boolean (True/true = 1, False/false = 0)
+  person = pack(name, age)          Combine values into a list ("bob, 21")
+
+FUNCTIONS & RETURN VALUES
+  fn compute:                       Start function definition
+    ret 42                          Store return value in variable "result"
+  ret                               End function definition
+  call compute                      Inline function body; read value via result
+  say(result)                       Print returned value
+
+OUTPUT, CONDITIONS, CHECKS & LOOPS
+  say("text") | say(var)            Print literal or variable (batched syscall)
+  when age >= 18: ... else: ... end Condition (==, !=, >, <, >=, <=)
+  check age >= 18                   Compile-time assertion (exits with code 2)
+  repeat(count): ... done           Hardware loop on x20 (0=skip, 1=unroll)
+
+DIAGNOSTICS
+  [DirectA64] Line  <N>: error:<line>   Printed to stderr; exits with code 2
+
+HARDWARE & VIDEO
+  mem | import vidcall              64 KB mmap (222) + L1 prefetch + auto munmap
+  vclear | v2d | v3d <shape>        ANSI frames (cube, pyramid, sphere)
+  vflip                             ~30 FPS frame delay via nanosleep (101)
+  vkinit | render                   Check libvulkan.so | 64x64 P6 RGB output
+  sync | pause | stop(code)         dsb sy | yield | auto cleanup + exit (93)
