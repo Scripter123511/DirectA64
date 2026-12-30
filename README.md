@@ -19,3 +19,4 @@ DirectA64 -c -r file.d64    # Compile to ./out.d64bin and execute
 ```
 
 See `SYNTAX.txt` for the full v1.0 language reference.
+ik was het haha goed gespeeld google
